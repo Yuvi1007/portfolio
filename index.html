@@ -1,671 +1,209 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <title>Yuvraj Sharma | Cyber Security & Full Stack Developer</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      line-height: 1.7;
-      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
-      color: #ffffff;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Particle Background */
-    #particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      background: radial-gradient(circle at 20% 80%, rgba(0,212,255,0.15) 0%, transparent 50%),
-                  radial-gradient(circle at 80% 20%, rgba(123,104,238,0.15) 0%, transparent 50%),
-                  radial-gradient(circle at 40% 40%, rgba(255,107,157,0.1) 0%, transparent 50%);
-    }
-
-    header {
-      background: rgba(10, 10, 26, 0.98);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-    }
-
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    nav a {
-      color: #e2e8f0;
-      text-decoration: none;
-      margin-left: 2rem;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    nav a:hover {
-      color: #00d4ff;
-    }
-
-    nav a:hover::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 120px 2rem 4rem;
-    }
-
-    section {
-      margin-bottom: 5rem;
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeInUp 0.8s ease forwards;
-    }
-
-    section:nth-child(1) { animation-delay: 0.1s; }
-    section:nth-child(2) { animation-delay: 0.2s; }
-    section:nth-child(3) { animation-delay: 0.3s; }
-    section:nth-child(4) { animation-delay: 0.4s; }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    h2 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      position: relative;
-    }
-
-    h2::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 0;
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      border-radius: 2px;
-    }
-
-    /* Hero/About */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 3rem;
-      align-items: center;
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(20px);
-      border-radius: 24px;
-      padding: 3rem;
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-
-    .avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee, #ff6b9d);
-      background-size: 200% 200%;
-      animation: gradientShift 4s ease infinite;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      font-weight: 700;
-      color: #0a0a1a;
-      box-shadow: 0 20px 40px rgba(0,212,255,0.3);
-      position: relative;
-    }
-
-    .avatar::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      border-radius: 50%;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes gradientShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 2rem;
-    }
-
-    .project-card {
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(20px);
-      border-radius: 20px;
-      padding: 2rem;
-      border: 1px solid rgba(255,255,255,0.4);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #00d4ff, #7b68ee, #ff6b9d);
-      transform: scaleX(0);
-      transition: transform 0.4s ease;
-    }
-
-    .project-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
-      border-color: rgba(0,212,255,0.5);
-    }
-
-    .project-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .project-card p {
-      color: #f1f5f9;
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .tech-tag {
-      background: rgba(0,212,255,0.3);
-      color: #ffffff;
-      padding: 0.3rem 1rem;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: all 0.3s ease;
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.4);
-    }
-
-    .project-link:hover {
-      color: #ffffff;
-      border-color: #00d4ff;
-      background: rgba(0,212,255,0.2);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .skill-pill {
-      background: rgba(255,255,255,0.3);
-      backdrop-filter: blur(10px);
-      border-radius: 25px;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.5);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .skill-pill:hover {
-      background: rgba(0,212,255,0.4);
-      border-color: #00d4ff;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0,212,255,0.4);
-      color: #ffffff;
-    }
-
-    h3 {
-      color: #ffffff;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      font-weight: 600;
-    }
-
-    /* Contact */
-    #contact {
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(30px);
-      border-radius: 24px;
-      padding: 3rem;
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-      color: #e2e8f0;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 1rem 1.25rem;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.4);
-      background: rgba(255,255,255,0.25);
-      backdrop-filter: blur(20px);
-      color: #ffffff;
-      font-size: 1rem;
-      font-family: inherit;
-      transition: all 0.3s ease;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: #cbd5e1;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: #00d4ff;
-      box-shadow: 0 0 0 3px rgba(0,212,255,0.3);
-      background: rgba(255,255,255,0.35);
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      color: #0a0a1a;
-      border: none;
-      padding: 1rem 2.5rem;
-      border-radius: 16px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(0,212,255,0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 40px rgba(0,212,255,0.6);
-    }
-
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-      transition: left 0.5s;
-    }
-
-    .btn-primary:hover::before {
-      left: 100%;
-    }
-
-    .success-message {
-      margin-top: 1.5rem;
-      padding: 1rem 1.5rem;
-      background: rgba(34,197,94,0.3);
-      border: 1px solid rgba(34,197,94,0.6);
-      border-radius: 12px;
-      color: #22c55e;
-      font-weight: 500;
-      display: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      border-top: 1px solid rgba(255,255,255,0.3);
-      color: #e2e8f0;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      background: rgba(255,255,255,0.3);
-      border-radius: 50%;
-      color: #e2e8f0;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .social-link:hover {
-      background: linear-gradient(135deg, #00d4ff, #7b68ee);
-      color: #0a0a1a;
-      transform: translateY(-5px) scale(1.1);
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 2rem;
-      }
-      
-      nav a {
-        margin-left: 1rem;
-        font-size: 0.9rem;
-      }
-      
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1015">
+<meta name="description" content="Yuvraj Sharma - master portfolio across AI, software engineering, security, and interactive data visualization.">
+<title>Yuvraj Sharma | Master Portfolio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1015;--bg2:#101820;--panel:#121c24;--panel2:#17242d;--ink:#eff5f5;--muted:#a1b0b9;--line:#2b3942;--teal:#4ed6bf;--blue:#91a4ff;--lime:#dcf477;--amber:#f0bd75;--shadow:0 18px 55px rgba(0,0,0,.25)}
+html[data-theme="light"]{color-scheme:light;--bg:#f5f7f4;--bg2:#eaf0ee;--panel:#fff;--panel2:#f0f4f3;--ink:#12202a;--muted:#536571;--line:#d8e1e2;--teal:#127e72;--blue:#4c65c3;--lime:#a2ba34;--amber:#a56d25;--shadow:0 18px 55px rgba(20,39,48,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 84% 4%,rgba(78,214,191,.08),transparent 34rem),var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,select,textarea{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;letter-spacing:.02em}.monogram{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--teal);color:#081412;font-size:12px;font-weight:900}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{font-size:13px;text-decoration:none;color:var(--muted)}.navlinks a:hover,.textlink:hover{color:var(--teal)}.theme{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer;font-size:12px}.hero{padding:78px 0 56px;display:grid;grid-template-columns:1.14fr .86fr;gap:50px;align-items:center}.eyebrow,.kicker{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:19px 0 24px;max-width:760px}.hero h1 em{color:var(--teal);font-style:normal}.lede{font-size:18px;line-height:1.55;color:var(--muted);max-width:650px}.hero-note{margin-top:18px;color:var(--muted);font-size:13px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:11px 15px;color:var(--ink);background:var(--panel);font-size:13px;font-weight:700;transition:transform .18s,border-color .18s}.btn:hover{transform:translateY(-2px);border-color:var(--teal)}.btn.primary{background:var(--teal);color:#061512;border-color:var(--teal)}.visual{position:relative;min-height:360px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),var(--bg2));border-radius:26px;padding:25px;overflow:hidden;box-shadow:var(--shadow)}.visual:before{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(78,214,191,.25);border-radius:50%;right:-66px;top:-70px;box-shadow:0 0 0 24px rgba(78,214,191,.035),0 0 0 50px rgba(78,214,191,.025)}.visual-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.workflow{position:relative;display:grid;gap:11px;margin:36px auto 15px;max-width:340px}.flow-node{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--panel2);display:flex;align-items:center;gap:12px}.flow-node b{display:block;font-size:13px}.flow-node small{display:block;color:var(--muted);font-size:10px}.dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 18px currentColor}.flow-node:nth-child(2) .dot{background:var(--blue)}.flow-node:nth-child(3) .dot{background:var(--lime)}.flow-arrow{color:var(--muted);text-align:center;font-size:17px;line-height:.9}.visual-foot{font-size:10px;color:var(--muted);text-align:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 90px}.stat{padding:19px 21px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.stat strong{display:block;color:var(--teal);font-size:27px;line-height:1.1}.stat span{display:block;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}.section{padding:20px 0 86px;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.section h2{font-size:clamp(30px,4.6vw,47px);line-height:1.05;letter-spacing:-.04em;margin:9px 0 0}.section-intro{color:var(--muted);font-size:14px;max-width:550px}.fit-grid,.steps,.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.fit-card,.step,.project,.prompt-card,.profile-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px}.fit-card h3,.step h3,.project h3,.prompt-card h3{margin:0 0 9px;font-size:16px}.fit-card p,.step p,.project p{color:var(--muted);font-size:13px;margin:0}.num{font-size:10px;letter-spacing:.12em;color:var(--teal);font-weight:800}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);padding:8px 13px;font-size:12px;cursor:pointer}.filter[aria-pressed="true"]{background:var(--teal);color:#061512;border-color:var(--teal);font-weight:800}.project-grid{grid-template-columns:repeat(2,1fr);align-items:stretch}.project{display:flex;flex-direction:column;gap:15px;min-height:315px;transition:transform .18s,border-color .18s}.project:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}.project[hidden]{display:none}.project-top{display:flex;justify-content:space-between;align-items:start;gap:15px}.project h3{font-size:20px;letter-spacing:-.02em}.tag{font-size:10px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.stack{color:var(--muted);font-size:11px}.project details{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}.project summary{cursor:pointer;font-size:12px;font-weight:750;color:var(--ink)}.project details p{margin:10px 0 0;font-size:12px}.project-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}.textlink{color:var(--teal);font-size:12px;font-weight:750;text-decoration:none}.mini{height:72px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);display:flex;align-items:center;gap:8px;padding:12px;overflow:hidden}.mini span{font-size:9px;border:1px solid var(--line);background:var(--panel);padding:8px 9px;border-radius:8px;color:var(--muted);white-space:nowrap}.mini i{height:1px;flex:1;background:var(--teal);opacity:.65}.mini.chart{align-items:end}.bar{width:9%;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--teal),color-mix(in srgb,var(--teal) 25%,transparent));height:35%}.bar:nth-child(2){height:58%}.bar:nth-child(3){height:45%;background:linear-gradient(var(--blue),transparent)}.bar:nth-child(4){height:78%}.bar:nth-child(5){height:63%;background:linear-gradient(var(--blue),transparent)}.bar:nth-child(6){height:93%}.experience{display:grid;grid-template-columns:180px 1fr;gap:30px;border-top:1px solid var(--line);padding:23px 0}.experience:first-of-type{border-top:0}.experience h3{margin:0;font-size:15px}.experience p{margin:8px 0;color:var(--muted);font-size:13px}.date{font-size:11px;color:var(--teal);font-weight:750}.prompt-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:16px;align-items:stretch}.prompt-card{background:linear-gradient(145deg,var(--panel),var(--bg2))}.prompt-card p,.prompt-card li{color:var(--muted);font-size:13px}.prompt-card ul{padding-left:19px}.prompt-box label{display:block;font-size:12px;font-weight:750;margin-bottom:9px}.prompt-box select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px;margin-bottom:12px}.prompt-box textarea{width:100%;min-height:230px;resize:vertical;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}.prompt-actions{display:flex;align-items:center;gap:12px;margin-top:12px}.prompt-actions button{cursor:pointer}.status{font-size:11px;color:var(--teal)}.fine{font-size:11px!important;color:var(--muted)}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile-card h3{margin:0 0 9px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;color:var(--muted)}.contact{padding:35px;border-radius:22px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:center}.contact h2{font-size:32px}.foot{padding:25px 0 40px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px;gap:28px}.visual{min-height:315px}.navlinks{display:none}.section-head{display:block}.project-grid,.fit-grid,.steps,.profile-grid,.prompt-layout{grid-template-columns:1fr}.stats{margin-bottom:65px}.experience{grid-template-columns:1fr;gap:5px}.contact{display:block;padding:25px}.contact .hero-actions{margin-top:18px}}
+@media(max-width:500px){.wrap{width:min(100% - 28px,1120px)}.hero h1{font-size:48px}.lede{font-size:16px}.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat span{margin:0}.project{padding:18px}.btn{padding:10px 12px}.foot{display:block}.foot span{display:block;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.quick-review{padding:10px 0 76px;scroll-margin-top:85px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quick-card,.tour-card,.planner-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.quick-card h3,.tour-card h3,.planner-card h3{font-size:15px;margin:8px 0}.quick-card p,.tour-card p,.planner-card p{font-size:12px;color:var(--muted);margin:0}.quick-card a,.tour-card a{display:inline-block;margin-top:13px;color:var(--teal);font-size:12px;font-weight:800;text-decoration:none}.fit-map{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.fit-row{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;padding:13px 16px;border-top:1px solid var(--line);font-size:12px}.fit-row:first-child{border:0}.fit-row b{color:var(--ink)}.fit-row span{color:var(--muted)}.tour-wrap{padding:18px 0 74px}.tour-box{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(130deg,var(--panel2),var(--panel))}.tour-count{color:var(--teal);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.tour-actions{display:flex;gap:8px;flex-wrap:wrap}.tour-actions button{cursor:pointer}.concept{padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),var(--bg2))}.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.concept-form{display:grid;gap:11px}.concept-form label{font-size:12px;font-weight:750}.concept-form textarea,.concept-form input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:11px;font:13px/1.5 inherit}.concept-form textarea{min-height:84px;resize:vertical}.concept-output{min-height:290px;white-space:pre-wrap;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:15px;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}.pilot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.pilot-grid .fit-card{padding:15px}.tag.concept-tag{color:var(--amber)}.evidence-note{font-size:11px;color:var(--muted);margin:12px 0 0}.trace{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}.trace summary{cursor:pointer;font-size:12px;font-weight:750}.trace p{margin:8px 0}.case-proof{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:11px 0}.case-proof div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg2)}.case-proof b{display:block;font-size:10px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.case-proof span{display:block;font-size:11px;color:var(--muted)}
+@media(max-width:800px){.quick-grid,.pilot-grid{grid-template-columns:1fr}.tour-box{grid-template-columns:1fr}.concept-grid{grid-template-columns:1fr}.case-proof{grid-template-columns:1fr}}
+.concept-form textarea,.concept-form input{font:inherit;font-size:13px;line-height:1.5}.concept-output{width:100%;resize:vertical}
+</style>
 </head>
-
 <body>
-  <div id="particles"></div>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#top"><span class="monogram">YS</span><span>Yuvraj Sharma</span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#screening">Quick review</a><a href="#work">Work</a><a href="#concept-pilot">Workflow demo</a><a href="#prompt-lab">Prompt Lab</a><a href="#profile">Profile</a></nav>
+<button class="theme" id="themeToggle" type="button" aria-label="Switch color theme">Light mode</button>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+<div>
+<div class="eyebrow">AI / SOFTWARE / SYSTEMS</div>
+<h1>I turn complex ideas into <em>tools people can use.</em></h1>
+<p class="lede">I build AI-enabled software, workflow utilities, and interactive products. My work spans developer tools, security applications, energy systems, and technical visualization.</p>
+<p class="hero-note">Computer Science and Cyber Security undergraduate at SRM IST · Class of 2027 · CGPA 9.24/10</p>
+<div class="hero-actions">
+<a class="btn primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+<a class="btn" href="Y_master%20resume.pdf" download>Download original resume</a>
+<a class="btn" href="Yuvraj_Sharma_Master_Portfolio.pdf" download>Portfolio PDF</a>
+<a class="btn" href="#tour">Start 60-second tour</a>
+</div>
+</div>
+<div class="visual" aria-label="Illustrative AI workflow diagram">
+<div class="visual-label"><span>Workflow sketch</span><span>Illustrative</span></div>
+<div class="workflow">
+<div class="flow-node"><span class="dot"></span><span><b>Pull context</b><small>Task · inputs · constraints</small></span></div>
+<div class="flow-arrow" aria-hidden="true">↓</div>
+<div class="flow-node"><span class="dot"></span><span><b>Test a tool loop</b><small>Prompt · tool · human review</small></span></div>
+<div class="flow-arrow" aria-hidden="true">↓</div>
+<div class="flow-node"><span class="dot"></span><span><b>Make it usable</b><small>Prototype · document · learn</small></span></div>
+</div>
+<div class="visual-foot">A general approach, adapted to each problem and team</div>
+</div>
+</section>
+<div class="wrap stats" aria-label="Project highlights">
+<div class="stat"><strong>04</strong><span>Projects with linked demos</span></div>
+<div class="stat"><strong>09</strong><span>Gemini endpoints routed in LuffyOS</span></div>
+<div class="stat"><strong>01</strong><span>ReAct tool-execution loop</span></div>
+</div>
 
-  <header>
-    <div class="logo">Yuvraj Sharma</div>
-    <nav>
-      <a href="#about"><i class="fas fa-user"></i> About</a>
-      <a href="#projects"><i class="fas fa-code"></i> Projects</a>
-      <a href="#skills"><i class="fas fa-cogs"></i> Skills</a>
-      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
-    </nav>
-  </header>
+<section class="wrap quick-review" id="screening">
+<div class="section-head"><div><div class="kicker">30-second review</div><h2>What I build, with proof nearby.</h2></div><p class="section-intro">A fast route through the work. Choose a case study for implementation details, a live demo, and notes on what is measured or still a proposal.</p></div>
+<div class="quick-grid">
+<article class="quick-card"><div class="num">01 / AI + TOOLS</div><h3>Put AI inside a usable tool</h3><p>LuffyOS combines model routing, tool execution, and desktop feedback in a native engineering workbench.</p><a href="#project-luffyos">See LuffyOS evidence →</a></article>
+<article class="quick-card"><div class="num">02 / APPLICATIONS</div><h3>Turn technical tasks into apps</h3><p>Email analysis and energy exchange prototypes make complex system steps visible through web interfaces.</p><a href="#project-email">See application case studies →</a></article>
+<article class="quick-card"><div class="num">03 / DATA + SYSTEMS</div><h3>Make system behavior explorable</h3><p>Quantum DCI presents configurable compression and reconstruction views for an Open RAN 6G project.</p><a href="#project-quantum">See visualization evidence →</a></article>
+</div>
+<div class="fit-map" aria-label="Evidence map for roles">
+<div class="fit-row"><b>Explore practical AI workflows</b><span>LuffyOS · ReAct tool execution · interactive prompt lab</span></div>
+<div class="fit-row"><b>Build and deploy useful applications</b><span>Email Header Forensic Analyzer · EnergyIQ prototype</span></div>
+<div class="fit-row"><b>Communicate complex systems</b><span>Quantum DCI Compression Lab · interactive dashboard</span></div>
+</div>
+<p class="evidence-note">This is an evidence index across different role types, not an impact score. Results are reported only where project evidence supports them.</p>
+</section>
 
-  <main>
-    <!-- Hero/About -->
-    <section id="about" class="hero">
-      <div class="avatar">YS</div>
-      <div>
-        <h2>Cyber Security & Full Stack Developer</h2>
-        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-          Computer Science B.Tech student at SRM Institute (CGPA: 9.017) specializing in Cyber Security with hands-on experience in full-stack development.[file:86]
-        </p>
-        <p>
-          React Developer Intern at <strong>Bullspree</strong> (June-July 2025) where I built responsive web interfaces using React.js, JavaScript, HTML5 & CSS3.[file:86]
-        </p>
-      </div>
-    </section>
+<section class="wrap tour-wrap" id="tour">
+<div class="tour-box"><div><div class="tour-count" id="tourCount" aria-live="polite">60-second tour · 1 of 3</div><h3 id="tourTitle">Start with LuffyOS</h3><p id="tourCopy">See how an AI agent, model routing, and a ReAct tool loop come together in a native macOS workbench.</p><a id="tourLink" href="#project-luffyos">Open the case study →</a></div><div class="tour-actions"><button class="btn" id="tourPrev" type="button" disabled>Previous</button><button class="btn primary" id="tourNext" type="button">Next step</button></div></div>
+</section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <h3>URL Shortener</h3>
-          <div class="project-tech">
-            <span class="tech-tag">Node.js</span>
-            <span class="tech-tag">JavaScript</span>
-            <span class="tech-tag">MySQL</span>
-          </div>
-          <p>Full-stack URL shortening service that converts long URLs into memorable links with analytics dashboard, custom aliases, and redirect tracking.</p>
-          <div class="project-links">
-            <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
-          </div>
-        </article>
+<section class="wrap section" id="approach">
+<div class="section-head"><div><div class="kicker">How I work</div><h2>From a clear problem to a dependable tool.</h2></div><p class="section-intro">A flexible approach for software, AI, security, and data projects: understand the need, explore options, build a useful version, then learn from how it performs.</p></div>
+<div class="fit-grid">
+<article class="fit-card"><div class="num">01 / UNDERSTAND</div><h3>Pull the task context</h3><p>Clarify the user, goal, inputs, current process, dependencies, constraints, and what a useful result looks like.</p></article>
+<article class="fit-card"><div class="num">02 / EXPLORE</div><h3>Compare real options</h3><p>Evaluate approaches on the same representative task. Check quality, effort, reliability, privacy, and integration fit.</p></article>
+<article class="fit-card"><div class="num">03 / BUILD</div><h3>Make the useful slice</h3><p>Prototype a focused product or workflow, keep behavior understandable, and make room for human review and correction.</p></article>
+<article class="fit-card"><div class="num">04 / IMPROVE</div><h3>Document and iterate</h3><p>Share setup steps and limitations, gather feedback, and use clear signals to choose the next improvement.</p></article>
+</div>
+<p class="fine" style="margin-top:16px">This approach complements my documented experience in software development, AI prototypes, application security, and technical visualization.</p>
+</section>
 
-        <article class="project-card">
-          <h3>Bullspree Web Interface</h3>
-          <div class="project-tech">
-            <span class="tech-tag">React.js</span>
-            <span class="tech-tag">JavaScript</span>
-            <span class="tech-tag">HTML5</span>
-            <span class="tech-tag">CSS3</span>
-          </div>
-          <p>React Developer Intern project: Built responsive web interfaces integrating frontend components with backend services using agile development practices.[file:86]</p>
-          <div class="project-links">
-            <a href="#" class="project-link"><i class="fas fa-briefcase"></i> Internship</a>
-          </div>
-        </article>
+<section class="wrap section" id="work">
+<div class="section-head"><div><div class="kicker">Selected work</div><h2>Projects across AI, software, and systems.</h2></div><p class="section-intro">Filter by area, expand a case study for implementation details, or open the live prototype. Diagrams are illustrative summaries, not captured product screens.</p></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button class="filter" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="ai" aria-pressed="false">AI &amp; automation</button><button class="filter" data-filter="software" aria-pressed="false">Applications</button><button class="filter" data-filter="security" aria-pressed="false">Security</button><button class="filter" data-filter="data" aria-pressed="false">Data &amp; visualization</button>
+</div>
+<div class="project-grid">
+<article class="project" id="project-luffyos" data-tags="ai software">
+<div class="project-top"><div><div class="tag">01 / Personal project</div><h3>LuffyOS</h3></div><span class="date">Oct 2026 - Present</span></div>
+<p>A native macOS AI engineering workbench and floating desktop agent for tool-using development workflows.</p>
+<div class="mini" aria-label="Illustrative workflow"><span>Ask</span><i></i><span>Plan / act</span><i></i><span>Review</span></div>
+<div class="stack">Swift 5.10 · SwiftUI · AppKit · Gemini API · Python · Node.js</div>
+<details><summary>Case study details</summary><p>Built a roughly 4,900-line workbench with routing across nine Gemini Flash endpoints, exponential-backoff retry/failover, and a ReAct execution loop for shell, Python, Node.js, and Swift. Added multimodal screen analysis, clipboard error diagnostics, AppleScript browser/Git automation, and a live local dashboard.</p><div class="case-proof"><div><b>Problem</b><span>Keep tool-using AI close to active development work.</span></div><div><b>My role</b><span>Personal project; designed and built the workbench.</span></div><div><b>Evidence</b><span>Live demo and documented implementation capabilities.</span></div><div><b>Outcome</b><span>A working tool loop and dashboard; no user time-saved figure is claimed.</span></div></div><div class="project-links"><a class="textlink" href="https://yuvi1007.github.io/LuffyOS/" target="_blank" rel="noreferrer">Open live demo ↗</a></div></details>
+</article>
+<article class="project" id="project-email" data-tags="security software">
+<div class="project-top"><div><div class="tag">02 / Minor project</div><h3>Email Header Forensic Analyzer</h3></div><span class="date">Nov 2025 - Feb 2026</span></div>
+<p>A deployed email-analysis utility that turns raw .eml headers into readable signals and downloadable reports.</p>
+<div class="mini"><span>.eml</span><i></i><span>Parse</span><i></i><span>Classify</span><i></i><span>Report</span></div>
+<div class="stack">Python · Streamlit · scikit-learn · pandas · mail-parser · ReportLab</div>
+<details><summary>Case study details</summary><p>Parses email headers, displays metadata and origin-IP indicators, runs a spam/ham classifier, and generates PDF reports. Deployed to Streamlit Community Cloud through a personal GitHub fork. The interface includes guidance recommending synthetic or redacted emails and discloses the external IP-geolocation lookup.</p><div class="case-proof"><div><b>Problem</b><span>Make technical email-header signals easier to inspect.</span></div><div><b>My role</b><span>Minor project; the resume documents implementation and deployment.</span></div><div><b>Evidence</b><span>Public Streamlit app and generated PDF reports.</span></div><div><b>Review</b><span>Privacy guidance calls for synthetic or redacted messages and explains the external lookup.</span></div></div><div class="project-links"><a class="textlink" href="https://email-forensic-detector-6y9xz4cghvrjmjq8tmh4zr.streamlit.app" target="_blank" rel="noreferrer">Open live app ↗</a></div></details>
+</article>
+<article class="project" id="project-energy" data-tags="software data">
+<div class="project-top"><div><div class="tag">03 / Team project</div><h3>EnergyIQ</h3></div><span class="date">Aug 2026 - Oct 2026</span></div>
+<p>A smart-energy monitoring and marketplace prototype for peer-to-peer energy offers.</p>
+<div class="mini"><span>Dashboard</span><i></i><span>Offer</span><i></i><span>Peer</span></div>
+<div class="stack">Next.js · React · TypeScript · FastAPI · Python · Solidity · Hardhat</div>
+<details><summary>Case study details</summary><p>Collaborated on a platform prototype combining a Next.js dashboard, FastAPI services, and Solidity contracts for peer-to-peer energy offers. The project was developed during SOAC SRM's Hack and Hit 24-hour hackathon.</p><div class="case-proof"><div><b>Problem</b><span>Explore a marketplace for peer-to-peer energy offers.</span></div><div><b>My role</b><span>Collaborative hackathon prototype.</span></div><div><b>Evidence</b><span>Dashboard demo and full-stack project description.</span></div><div><b>Outcome</b><span>Prototype built during the event; no production adoption is claimed.</span></div></div><div class="project-links"><a class="textlink" href="https://chinu21123.github.io/EnergyIQ--Decentralized-Smart-Energy-Optimization-Platform/dashboard" target="_blank" rel="noreferrer">Open dashboard ↗</a></div></details>
+</article>
+<article class="project" id="project-quantum" data-tags="data ai">
+<div class="project-top"><div><div class="tag">04 / SRM project</div><h3>Quantum DCI Compression Lab</h3></div><span class="date">Aug 2026 - Present</span></div>
+<p>An interactive dashboard to explore DCI compression and reconstruction for Open RAN 6G.</p>
+<div class="mini chart" aria-label="Illustrative chart"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+<div class="stack">React · TypeScript · Vite · PennyLane · PyTorch</div>
+<details><summary>Case study details</summary><p>Built a dashboard with configurable compression settings and reconstruction visualizations. The demo visual outputs are simulations; benchmark values are project-reported. The chart above is an illustrative graphic, not a project capture.</p><div class="case-proof"><div><b>Problem</b><span>Make DCI compression and reconstruction behavior explorable.</span></div><div><b>My role</b><span>SRM project; the resume describes building the React/TypeScript dashboard.</span></div><div><b>Evidence</b><span>Live demo with configurable settings and reconstruction views.</span></div><div><b>Interpretation</b><span>Outputs are simulations; benchmark values are project-reported.</span></div></div><div class="project-links"><a class="textlink" href="https://quantum-dci-lab-1--yuvrajsharma100.replit.app/" target="_blank" rel="noreferrer">Open live demo ↗</a></div></details>
+</article>
+</div>
+</section>
 
-        <article class="project-card">
-          <h3>Data Structures Library</h3>
-          <div class="project-tech">
-            <span class="tech-tag">Java</span>
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">Algorithms</span>
-          </div>
-          <p>Comprehensive library implementing arrays, linked lists, stacks, queues, trees & graphs with optimized algorithms and complexity analysis.[file:86]</p>
-          <div class="project-links">
-            <a href="#" class="project-link"><i class="fab fa-github"></i> Repository</a>
-          </div>
-        </article>
-      </div>
-    </section>
+<section class="wrap section" id="concept-pilot">
+<div class="section-head"><div><div class="kicker">Optional design-workflow example</div><h2>Brief-to-reference prompt planner.</h2></div><p class="section-intro">A self-initiated concept showing how I would turn a design brief into a structured, human-reviewable research request. This demo composes a prompt; it does not call an AI model or fetch references.</p></div>
+<div class="concept">
+<div class="project-top"><div><div class="tag concept-tag">Concept prototype · proposed evaluation not yet run</div><h3>Structure the request before using an AI tool.</h3><p>Pull context, constraints, output shape, source requirements, and review checks into one prompt that a designer can edit before use.</p></div></div>
+<div class="concept-grid" style="margin-top:18px">
+<form class="concept-form" id="briefForm">
+<div><label for="briefGoal">Design/research task (example input)</label><textarea id="briefGoal" required>Find references for a clear, accessible dashboard for a shared urban mobility service.</textarea></div>
+<div><label for="briefAudience">Audience or user</label><input id="briefAudience" value="A product designer preparing early concepts"></div>
+<div><label for="briefConstraints">Known constraints</label><textarea id="briefConstraints">Use public, verifiable sources; distinguish observations from assumptions; avoid collecting personal data.</textarea></div>
+<div><label for="briefSuccess">What would make the result useful?</label><input id="briefSuccess" value="A short, traceable shortlist that is easy to review and edit"></div>
+<div class="hero-actions" style="margin:0"><button class="btn primary" type="submit">Build review-ready prompt</button><button class="btn" id="copyBrief" type="button">Copy prompt</button><span class="status" id="briefStatus" aria-live="polite"></span></div>
+</form>
+<div><label for="briefOutput" style="display:block;font-size:12px;font-weight:750;margin-bottom:9px">Prompt preview</label><textarea class="concept-output" id="briefOutput" readonly aria-live="polite">Edit the example fields and choose “Build review-ready prompt.” The result will include context, constraints, an output schema, source checks, and a human-review step.</textarea></div>
+</div>
+<details class="trace"><summary>Prompt-engineering trace and proposed evaluation</summary>
+<div class="case-proof"><div><b>Context-pull</b><span>Clarify task, audience, inputs, and what “useful” means.</span></div><div><b>Decomposition</b><span>Separate research questions, search terms, and candidate references.</span></div><div><b>Output schema</b><span>Require a comparison table with source links and uncertainty notes.</span></div><div><b>Human review</b><span>Verify each source, relevance, rights, and assumptions before reuse.</span></div></div>
+<p><b>Proposed pilot (not run):</b> compare a manual request with the structured prompt on five synthetic briefs. Track time to a reviewable shortlist, requirement coverage, source traceability, and edits needed. Record failures and have a human verify all references. No results or user feedback are claimed yet.</p>
+</details>
+<p class="evidence-note">The prompt is assembled in your browser and is not sent or saved. It does not perform external research; verify any results from an AI tool separately.</p>
+<p class="fine">The prefilled brief is synthetic and illustrative; it is not work for a client, employer, or design team.</p>
+</div>
+</section>
 
-    <!-- Skills -->
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <div class="skills-grid">
-        <div>
-          <h3>Languages</h3>
-          <div class="skills-list">
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">C++</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">C</span>
-          </div>
-        </div>
-        <div>
-          <h3>Frameworks & Tools</h3>
-          <div class="skills-list">
-            <span class="skill-pill">React.js</span>
-            <span class="skill-pill">Node.js</span>
-            <span class="skill-pill">HTML5</span>
-            <span class="skill-pill">CSS3</span>
-            <span class="skill-pill">MySQL</span>
-          </div>
-        </div>
-        <div>
-          <h3>Concepts</h3>
-          <div class="skills-list">
-            <span class="skill-pill">DSA</span>
-            <span class="skill-pill">OOP</span>
-            <span class="skill-pill">Cyber Security</span>
-            <span class="skill-pill">Operating Systems</span>
-            <span class="skill-pill">Web Development</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="wrap section" id="experience">
+<div class="section-head"><div><div class="kicker">Experience</div><h2>Shipping in teams.</h2></div><p class="section-intro">A front-end internship plus collaborative project work across product prototypes and research dashboards.</p></div>
+<div class="experience"><div><div class="date">JUN 2025 - JUL 2025</div></div><div><h3>React Developer Intern · Bullspree</h3><p>Contributed front-end features using React.js and collaborated with the team to deliver user-facing interface work.</p></div></div>
+<div class="experience"><div><div class="date">FEB 2026</div></div><div><h3>Hack and Hit · SOAC SRM</h3><p>Participated in a 24-hour hackathon and developed the EnergyIQ smart-grid optimization prototype with the project team.</p></div></div>
+</section>
 
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Get In Touch</h2>
-      <form id="messageForm">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="What's your name?" required />
-        </div>
-        <div class="form-group">
-          <label for="email">Your Email</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required />
-        </div>
-        <div class="form-group">
-          <label for="message">Your Message</label>
-          <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
-        </div>
-        <button type="submit" class="btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
-        <div class="success-message" id="successMsg">
-          <i class="fas fa-check-circle"></i> Message prepared! Check your email app.
-        </div>
-      </form>
-    </section>
-  </main>
+<section class="wrap section" id="prompt-lab">
+<div class="section-head"><div><div class="kicker">Interactive prompt lab</div><h2>Better prompts start with better context.</h2></div><p class="section-intro">Explore reusable prompt-engineering methods for discovery, tool evaluation, implementation planning, and clear documentation.</p></div>
+<div class="prompt-layout">
+<aside class="prompt-card"><div class="num">PROMPT ENGINEERING</div><h3>Ask, ground, structure, review.</h3><ul><li><b>Context-pull:</b> clarify the task, user, inputs, and constraints.</li><li><b>Decomposition:</b> break complex requests into checkable steps.</li><li><b>Output schemas:</b> specify format, evidence, and level of detail.</li><li><b>Evaluation:</b> define quality checks, failure cases, and human review.</li><li><b>Iteration:</b> label unknowns and refine against feedback.</li></ul><p class="fine">These are reusable examples, not claims about prompts used in past projects. LuffyOS does document a ReAct tool-execution loop.</p></aside>
+<div class="prompt-card prompt-box"><label for="promptSelect">Choose a prompt template</label><select id="promptSelect"><option value="discovery">Problem discovery / context-pull</option><option value="evaluation">AI or software tool evaluation</option><option value="build">Implementation plan / task decomposition</option><option value="guide">Quick-start documentation</option></select><label for="promptText">Editable prompt</label><textarea id="promptText" spellcheck="false" aria-describedby="promptNote"></textarea><div class="prompt-actions"><button class="btn primary" id="copyPrompt" type="button">Copy prompt</button><span class="status" id="copyStatus" aria-live="polite"></span></div><p class="fine" id="promptNote">Replace bracketed fields with the real task details. Keep uncertain information marked as unknown.</p></div>
+</div>
+<details class="trace"><summary>Illustrative prompt trace: from vague request to reviewable result</summary><p><b>Starting request:</b> “Find references for a shared mobility dashboard.”</p><p><b>Context pulled:</b> Who is using it? Which decisions should the dashboard support? Which platform and accessibility constraints apply?</p><p><b>Structured request:</b> Ask for a shortlist with a source link, observed pattern, relevance to the brief, and an uncertainty note for each reference.</p><p><b>Review:</b> Verify sources and relevance, reject unsupported claims, and edit the shortlist before reuse. This is an illustrative example, not a prompt from a completed project.</p></details>
+</section>
 
-  <footer>
-    <p>© <span id="year"></span> Yuvraj Sharma. Chennai, India.</p>
-    <p style="margin-top: 0.5rem;">Crafted with ❤️ for the future of technology</p>
-    <div class="social-links">
-      <a href="mailto:yuvrajsharma1007@gmail.com" class="social-link" title="Email">
-        <i class="fas fa-envelope"></i>
-      </a>
-      <a href="https://linkedin.com/in/yuvraj-sharma-8257272b" class="social-link" title="LinkedIn" target="_blank">
-        <i class="fab fa-linkedin"></i>
-      </a>
-      <a href="#" class="social-link" title="GitHub">
-        <i class="fab fa-github"></i>
-      </a>
-    </div>
-  </footer>
+<section class="wrap section" id="profile">
+<div class="section-head"><div><div class="kicker">Profile</div><h2>Curious about how useful systems work.</h2></div><p class="section-intro">I enjoy moving between software, AI, security, and data visualization to understand a problem and make its solution clear to the people using it.</p></div>
+<div class="profile-grid">
+<div class="profile-card"><h3>Education</h3><p>SRM Institute of Science and Technology, Kattankulathur<br>B.Tech, Computer Science and Engineering - Cyber Security<br>Class of 2027 · CGPA 9.24/10</p></div>
+<div class="profile-card"><h3>Selected tools</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">SwiftUI</span><span class="chip">FastAPI</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">PennyLane</span><span class="chip">HTML/CSS</span><span class="chip">Solidity</span><span class="chip">Git</span></div></div>
+</div>
+</section>
 
-  <script>
-    // Auto-update year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Smooth scrolling for nav links
-    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
-        });
-      });
-    });
-
-    // Form handling
-    const form = document.getElementById("messageForm");
-    const successMsg = document.getElementById("successMsg");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
-      const myEmail = "yuvrajsharma1007@gmail.com";
-
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Hey Yuvraj,\n\n` +
-        `Name: ${name}\n` +
-        `Email: ${email}\n\n` +
-        `Message:\n${message}\n\n` +
-        `---\nPortfolio Contact Form`
-      );
-
-      window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
-      
-      successMsg.style.display = "block";
-      form.reset();
-      setTimeout(() => successMsg.style.display = "none", 6000);
-    });
-
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-        }
-      });
-    });
-
-    document.querySelectorAll('section').forEach(el => observer.observe(el));
-  </script>
+<section class="wrap section" id="contact">
+<div class="contact"><div><div class="kicker">Contact</div><h2>Let’s build something useful.</h2><p class="section-intro">For project details, collaboration, or internship conversations.</p></div><div class="hero-actions"><a class="btn primary" href="mailto:ys9493@srmist.edu.in">Email me</a><a class="btn" href="https://github.com/Yuvi1007" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/yuvrajsharma1007" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>
+</section>
+</main>
+<footer class="wrap foot"><span>Yuvraj Sharma · AI, software, and systems</span><span>Project diagrams are illustrative where noted · Built as a portable, no-build webpage</span></footer>
+<script>
+const templates={
+discovery:`You are helping me understand a repeated workflow before recommending tools. Do not assume missing details. First ask up to five concise questions, one at a time, about:\n- the task and who performs it\n- source files, software, and handoffs\n- steps that repeat or cause rework\n- constraints (quality, time, privacy, approvals)\n- what a successful result looks like\n\nAfter I answer, summarize the current workflow and label unknowns. Then propose one low-risk experiment. Return: friction point, proposed steps, tool options, human review points, risks, and one measurable success signal.\n\nWorkflow or task: [describe briefly]`,
+evaluation:`Help evaluate AI or software tools for a real task. First ask concise questions about users, inputs, and constraints if any are missing. Compare candidates on the same representative task using: output quality, setup effort, edit time, reliability, learning curve, privacy/data constraints, cost, and integration fit.\n\nReturn a comparison table, explain tradeoffs, identify failure cases, and recommend a small pilot with a human review step and measurable success criteria. Separate evidence from assumptions and mark unknowns.\n\nTask: [task]\nCandidate tools: [names]\nConstraints: [known constraints]\nSuccess criteria: [how we will judge]`,
+build:`Act as a careful technical planner. Turn this goal into a small, reviewable implementation plan. Do not invent requirements; list open questions and assumptions separately.\n\nGoal: [what should improve]\nUsers: [who needs it]\nCurrent system or workflow: [context]\nConstraints: [technology, time, privacy, accessibility, performance]\n\nBreak the work into ordered steps with clear deliverables. For each step include acceptance checks, dependencies, likely failure cases, and where a human should review. Start with the smallest useful version and list what should wait until later. Return concise Markdown.`,
+guide:`Write a practical quick-start guide for a workflow tool. Ask for missing information before drafting. Audience: [who will use it]. Tool and workflow: [name and purpose].\n\nInclude: when to use it, required inputs, numbered steps, expected output, review checkpoints, common errors and recovery, data/privacy considerations, known limitations, and where to get help. Use plain language, concise headings, and examples. Do not invent features; flag unknowns for confirmation.`
+};
+const promptSelect=document.getElementById('promptSelect'),promptText=document.getElementById('promptText');
+promptText.value=templates.discovery;
+promptSelect.addEventListener('change',()=>{promptText.value=templates[promptSelect.value];document.getElementById('copyStatus').textContent='';});
+document.getElementById('copyPrompt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(promptText.value);document.getElementById('copyStatus').textContent='Copied.';}catch(e){promptText.focus();promptText.select();document.getElementById('copyStatus').textContent='Select and copy the highlighted text.';}});
+const filters=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];
+filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const key=button.dataset.filter;projects.forEach(card=>{card.hidden=key!=='all'&&!card.dataset.tags.split(' ').includes(key);});}));
+const tourSteps=[
+{title:'Start with LuffyOS',copy:'See how an AI agent, model routing, and a ReAct tool loop come together in a native macOS workbench.',href:'#project-luffyos',label:'Open the case study'},
+{title:'Check a deployed application',copy:'Inspect the Email Header Forensic Analyzer, including its privacy guidance and downloadable reports.',href:'#project-email',label:'Open the application case study'},
+{title:'Try the prompt planner',copy:'Explore context-pull, task decomposition, source requirements, and a human-review step in the design-workflow concept.',href:'#concept-pilot',label:'Try the prompt planner'}
+];
+let tourIndex=0;const tourCount=document.getElementById('tourCount'),tourTitle=document.getElementById('tourTitle'),tourCopy=document.getElementById('tourCopy'),tourLink=document.getElementById('tourLink'),tourPrev=document.getElementById('tourPrev'),tourNext=document.getElementById('tourNext');
+function renderTour(){const step=tourSteps[tourIndex];tourCount.textContent=`60-second tour · ${tourIndex+1} of ${tourSteps.length}`;tourTitle.textContent=step.title;tourCopy.textContent=step.copy;tourLink.href=step.href;tourLink.textContent=step.label+' →';tourPrev.disabled=tourIndex===0;tourNext.textContent=tourIndex===tourSteps.length-1?'Restart tour':'Next step';}
+tourPrev.addEventListener('click',()=>{tourIndex=Math.max(0,tourIndex-1);renderTour();});
+tourNext.addEventListener('click',()=>{tourIndex=(tourIndex+1)%tourSteps.length;renderTour();});
+tourLink.addEventListener('click',()=>{const target=document.querySelector(tourLink.getAttribute('href'));const details=target?.querySelector('details');if(details)details.open=true;});
+renderTour();
+const briefForm=document.getElementById('briefForm'),briefOutput=document.getElementById('briefOutput'),briefStatus=document.getElementById('briefStatus');
+briefForm.addEventListener('submit',event=>{event.preventDefault();const goal=document.getElementById('briefGoal').value.trim(),audience=document.getElementById('briefAudience').value.trim()||'[not specified]',constraints=document.getElementById('briefConstraints').value.trim()||'[none provided]',success=document.getElementById('briefSuccess').value.trim()||'[not specified]';briefOutput.value=`ROLE\nSupport ${audience} with design research. Do not invent facts, references, or source links.\n\nTASK\n${goal}\n\nCONTEXT\nAudience: ${audience}\nSuccess looks like: ${success}\n\nCONSTRAINTS\n${constraints}\nIf essential context is missing, ask up to five concise questions before proceeding. Label assumptions and unknowns.\n\nOUTPUT FORMAT\n1. Restate the brief and key constraints.\n2. List research questions and search terms.\n3. If you can verify sources, return a shortlist with a direct source link, observed pattern, relevance to the brief, and a caveat for each item. If you cannot verify a source, mark it unverified instead of inventing a citation.\n4. End with open questions and a checklist for human review.\n\nHUMAN REVIEW\nA person must verify source links, relevance, rights, and factual claims before reusing references.`;briefStatus.textContent='Prompt ready to review.';});
+document.getElementById('copyBrief').addEventListener('click',async()=>{if(!briefOutput.value||briefOutput.value.startsWith('Edit the example fields')){briefStatus.textContent='Build the prompt first.';return;}try{await navigator.clipboard.writeText(briefOutput.value);briefStatus.textContent='Prompt copied.';}catch(e){briefOutput.focus();briefOutput.select();briefStatus.textContent='Select and copy the highlighted prompt.';}});
+const themeToggle=document.getElementById('themeToggle');let savedTheme=null;try{savedTheme=localStorage.getItem('ys-theme')}catch(e){}if(savedTheme){document.documentElement.dataset.theme=savedTheme;}
+function updateThemeLabel(){themeToggle.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';}
+updateThemeLabel();themeToggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('ys-theme',next)}catch(e){}updateThemeLabel();});
+</script>
 </body>
 </html>
